@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watch This Space — Coming Soon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f172a; /* deep navy */
+      --accent1:#7c3aed; /* purple */
+      --accent2:#06b6d4; /* cyan */
+      --glass: rgba(255,255,255,0.06);
+      --glass-2: rgba(255,255,255,0.03);
+      --card-radius: 18px;
+      color-scheme: dark;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 600px at 10% 20%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(900px 500px at 90% 80%, rgba(6,182,212,0.08), transparent),
+                  linear-gradient(180deg, var(--bg1), #030313 80%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow:hidden;
+    }
+
+    /* animated background orbs */
+    .orb { position: absolute; border-radius:50%; filter:blur(40px); opacity:0.7; mix-blend-mode:screen; }
+    .orb.one{ width:520px;height:520px; left:-8%; top:-10%; background:linear-gradient(135deg,var(--accent1), transparent); animation:float1 10s ease-in-out infinite; }
+    .orb.two{ width:360px;height:360px; right:-6%; bottom:-4%; background:linear-gradient(135deg,var(--accent2), transparent); animation:float2 14s ease-in-out infinite; }
+    @keyframes float1{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(30px) translateX(20px)}100%{transform:translateY(0) translateX(0)}}
+    @keyframes float2{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-30px) translateX(-20px)}100%{transform:translateY(0) translateX(0)}}
+
+    /* main card */
+    .card{
+      position:relative;
+      max-width:980px;
+      width:100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--card-radius);
+      padding:48px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+      display:flex;
+      gap:28px;
+      align-items:center;
+      backdrop-filter: blur(8px) saturate(120%);
+    }
+
+    .left{
+      flex:0 0 220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    /* watch svg */
+    .watch{
+      width:160px;height:160px;display:block;
+      border-radius:160px;
+      background: conic-gradient(from 90deg at 50% 50%, rgba(124,58,237,0.18), rgba(6,182,212,0.12));
+      box-shadow: inset 0 -6px 18px rgba(0,0,0,0.45), 0 18px 40px rgba(2,6,23,0.6);
+      display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;
+    }
+    .watch .face{width:120px;height:120px;border-radius:120px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));display:flex;align-items:center;justify-content:center;position:relative;}
+    .hand.hour, .hand.min{position:absolute;left:50%;top:50%;transform-origin:0% 50%;}
+    .hand.hour{width:28px;height:6px;background:rgba(255,255,255,0.9);border-radius:6px;transform:translate(-50%,-50%) rotate(40deg);}
+    .hand.min{width:40px;height:4px;background:rgba(255,255,255,0.7);border-radius:4px;transform:translate(-50%,-50%) rotate(160deg);}
+    .hand.center{width:10px;height:10px;background:var(--accent1);border-radius:50%;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 2px 6px rgba(0,0,0,0.6)}
+
+    /* slow rotation of the watch face to give life */
+    .watch .face{animation:rotateFace 18s linear infinite}
+    @keyframes rotateFace{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+
+    .right{flex:1;color:#e6eef8}
+    h1{margin:0;font-weight:800;letter-spacing:-0.02em;font-size:clamp(24px,4.2vw,44px);line-height:1.02}
+    p.lead{margin:12px 0 22px;color:rgba(230,238,248,0.85);font-size:clamp(14px,1.8vw,18px)}
+
+    /* typing effect */
+    .typing{font-weight:600;display:inline-block;background:linear-gradient(90deg,#fff 0%, #cbd5e1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+    .caret{display:inline-block;width:2px;height:1.1em;background:#fff;margin-left:6px;animation:blink 1s steps(2) infinite}
+    @keyframes blink{50%{opacity:0}} 
+
+    /* form */
+    form.subscribe{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    input[type="email"]{padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit;min-width:220px;outline:none;font-size:14px}
+    button.cta{padding:12px 18px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(6,12,30,0.6);transition:transform .18s ease, box-shadow .18s ease}
+    button.cta:active{transform:translateY(1px)}
+
+    /* social & small text */
+    .meta{ margin-top:18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap }
+    .meta a{color:rgba(230,238,248,0.7);text-decoration:none;font-size:13px}
+    .small{color:rgba(230,238,248,0.45);font-size:13px}
+
+    /* responsive */
+    @media (max-width:780px){
+      .card{flex-direction:column; padding:28px}
+      .left{order:2}
+      .right{order:1;text-align:center}
+      form.subscribe{justify-content:center}
+    }
+
+    /* subtle entrance */
+    .card{opacity:0;transform:translateY(12px) scale(.997);animation:cardIn .8s ease forwards}
+    @keyframes cardIn{to{opacity:1;transform:none}}
+
+    /* shimmer on heading */
+    .shimmer{position:relative;display:inline-block;overflow:hidden}
+    .shimmer:after{content:"";position:absolute;left:-40%;top:0;height:100%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);animation:shine 2.4s infinite}
+    @keyframes shine{100%{left:120%}}
+
+  </style>
+</head>
+<body>
+  <div class="orb one" aria-hidden="true"></div>
+  <div class="orb two" aria-hidden="true"></div>
+
+  <main class="card" role="main" aria-labelledby="headline">
+    <div class="left" aria-hidden="true">
+      <div class="watch" aria-hidden="true">
+        <div class="face">
+          <div class="hand hour"></div>
+          <div class="hand min"></div>
+          <div class="hand center"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right">
+      <h1 id="headline"><span class="shimmer">Watch</span> this <span class="typing" id="typed">space</span><span class="caret" aria-hidden="true"></span></h1>
+      <p class="lead">Something exciting is on the way. We’re preparing something special and you’re invited to be first in line.</p>
+
+      <form class="subscribe" id="form" aria-label="Subscribe for updates">
+        <input id="email" name="email" type="email" placeholder="Enter your email" aria-label="Email address" required>
+        <button class="cta" id="submitBtn" type="submit">Notify Me</button>
+        <div id="msg" class="small" role="status" aria-live="polite" style="min-width:160px"></div>
+      </form>
+
+      <div class="meta">
+        <a href="#" aria-label="Share on Twitter">Twitter</a>
+        <a href="#" aria-label="Share on LinkedIn">LinkedIn</a>
+        <span class="small">No spam. Unsubscribe anytime.</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // typing loop for the word after 'Watch this'
+    const words = ['space','moment','launch','update','future'];
+    let idx = 0; let i = 0; let typing = true; let target = document.getElementById('typed');
+    function tick(){
+      const word = words[idx];
+      if(typing){
+        i++;
+        target.textContent = word.slice(0,i);
+        if(i===word.length){typing=false; setTimeout(tick,1200); return}
+      } else {
+        i--;
+        target.textContent = word.slice(0,i);
+        if(i===0){typing=true; idx=(idx+1)%words.length}
+      }
+      setTimeout(tick, typing?120:50);
+    }
+    tick();
+
+    // simple form handling (no backend) - show success message
+    const form = document.getElementById('form');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      if(!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){
+        msg.textContent = 'Please enter a valid email';
+        msg.style.color = '#fca5a5';
+        return;
+      }
+      msg.style.color = '#c7f9fb';
+      msg.textContent = 'Thanks — we\'ll keep you posted!';
+      // small confetti effect using tiny DOM particles
+      for(let k=0;k<18;k++){
+        const p=document.createElement('div');
+        p.style.position='fixed';p.style.left=(50+ (Math.random()*160-80))+'%';p.style.top=(48+Math.random()*12)+'%';
+        p.style.width='8px';p.style.height='8px';p.style.borderRadius='3px';
+        p.style.background=['#7c3aed','#06b6d4','#f59e0b','#ef4444'][Math.floor(Math.random()*4)];
+        p.style.transform='translate(-50%,-50%)';p.style.zIndex='9999';
+        p.style.opacity='1';
+        p.style.transition='transform 900ms cubic-bezier(.2,.9,.2,1), opacity 800ms ease';
+        document.body.appendChild(p);
+        requestAnimationFrame(()=>{p.style.transform='translate('+((Math.random()*240)-120)+'px,'+(-200-Math.random()*160)+'px)';p.style.opacity='0';});
+        setTimeout(()=>p.remove(),1000);
+      }
+      form.reset();
+    });
+
+    // accessible focus styles for keyboard users
+    document.addEventListener('keydown', (e)=>{
+      if(e.key==='Tab') document.body.style.outline='none';
+    });
+  </script>
+</body>
+</html>
